@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c0913" />
+    <title>SMARTBOX | Entregas inteligentes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0c0913;
+        --panel: rgba(22, 15, 31, 0.78);
+        --stroke: rgba(218, 196, 238, 0.15);
+        --muted: #aaa0b9;
+        --white: #f7f3fb;
+        --purple: #9145e6;
+        --green: #34d399;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font:
+          16px/1.55 "DM Sans",
+          system-ui,
+          sans-serif;
+        color: var(--white);
+        background:
+          radial-gradient(
+            ellipse at 3% 0%,
+            rgba(100, 38, 155, 0.56),
+            transparent 39%
+          ),
+          radial-gradient(
+            ellipse at 98% 0%,
+            rgba(0, 92, 48, 0.54),
+            transparent 35%
+          ),
+          var(--bg);
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #c394ff;
+        outline-offset: 3px;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .wrap {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 42px 0 72px;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 72px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        color: var(--white);
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+      .brand-icon {
+        width: 38px;
+        height: 38px;
+        border: 1px solid var(--stroke);
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        color: #b778ff;
+      }
+      .brand-icon svg {
+        width: 21px;
+      }
+      .account {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .account button,
+      .text-button {
+        border: 0;
+        color: #c89cff;
+        background: transparent;
+        font-weight: 700;
+        padding: 8px;
+      }
+      .hero {
+        max-width: 770px;
+        margin-bottom: 50px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid var(--stroke);
+        border-radius: 999px;
+        padding: 8px 15px;
+        color: #c7bbd5;
+        margin-bottom: 24px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        background: var(--green);
+        border-radius: 50%;
+        box-shadow: 0 0 14px #34d39988;
+      }
+      .hero h1 {
+        font-size: clamp(42px, 6vw, 74px);
+        line-height: 1.04;
+        letter-spacing: -0.055em;
+        margin: 0 0 20px;
+        font-weight: 800;
+      }
+      .gradient {
+        background: linear-gradient(100deg, #a56bea 2%, #49c5ac 95%);
+        color: transparent;
+        background-clip: text;
+      }
+      .hero p {
+        font-size: clamp(17px, 2.1vw, 22px);
+        max-width: 690px;
+        color: #b7abc7;
+        margin: 0;
+      }
+      .card {
+        border: 1px solid var(--stroke);
+        border-radius: 28px;
+        background: var(--panel);
+        box-shadow: 0 25px 80px #0002;
+        backdrop-filter: blur(14px);
+      }
+      .form-card {
+        padding: 24px 30px;
+        display: grid;
+        grid-template-columns: minmax(220px, 1.5fr) minmax(170px, 0.65fr) auto;
+        gap: 16px;
+        align-items: end;
+      }
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+      .field label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #c8bfd2;
+      }
+      .field input,
+      .field select {
+        height: 58px;
+        width: 100%;
+        border: 1px solid rgba(223, 205, 241, 0.2);
+        border-radius: 999px;
+        padding: 0 22px;
+        background: #100b18;
+        color: var(--white);
+      }
+      .field input::placeholder {
+        color: #887d97;
+      }
+      .primary {
+        height: 58px;
+        border: 0;
+        border-radius: 999px;
+        padding: 0 32px;
+        color: white;
+        font-weight: 700;
+        background: linear-gradient(110deg, #9a42e8, #8140d8);
+        box-shadow: 0 8px 30px #813ce533;
+      }
+      .primary:hover {
+        filter: brightness(1.12);
+        transform: translateY(-1px);
+      }
+      .notice {
+        margin: 14px 4px 0;
+        color: #ffb8c2;
+        min-height: 24px;
+      }
+      .result {
+        margin-top: 14px;
+        padding: 22px 26px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .result p {
+        margin: 0;
+        color: #c9bed4;
+      }
+      .new-code {
+        font:
+          800 31px ui-monospace,
+          monospace;
+        letter-spacing: 0.15em;
+        color: #fff;
+      }
+      .outline {
+        border: 1px solid var(--stroke);
+        border-radius: 999px;
+        background: #ffffff08;
+        color: #e4d9ef;
+        padding: 10px 17px;
+        font-weight: 600;
+      }
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 23px;
+        margin: 54px 0 17px;
+        letter-spacing: -0.02em;
+      }
+      .section-title svg {
+        color: var(--green);
+        width: 24px;
+        height: 24px;
+      }
+      .list {
+        display: grid;
+        gap: 12px;
+      }
+      .delivery {
+        padding: 19px 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        min-height: 86px;
+      }
+      .delivery-main {
+        min-width: 0;
+      }
+      .delivery-name {
+        font-weight: 700;
+        font-size: 17px;
+        overflow-wrap: anywhere;
+      }
+      .delivery-meta {
+        color: #aea2bb;
+        font-size: 14px;
+      }
+      .delivery-side {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .code-small {
+        font:
+          700 21px ui-monospace,
+          monospace;
+        letter-spacing: 0.1em;
+      }
+      .badge {
+        padding: 5px 13px;
+        border-radius: 99px;
+        background: #ffffff0d;
+        color: #c1b6cc;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .badge.aguardando {
+        background: #183d31;
+        color: #7be7bb;
+      }
+      .badge.aberta {
+        background: #3f3218;
+        color: #ffd381;
+      }
+      .badge.entregue {
+        background: #183d31;
+        color: #7be7bb;
+      }
+      .badge.expirado,
+      .badge.cancelado {
+        background: #ffffff0b;
+      }
+      .row-actions {
+        display: flex;
+        gap: 8px;
+      }
+      .empty {
+        padding: 28px;
+        color: #a89db4;
+        text-align: center;
+      }
+      .auth-shell {
+        min-height: calc(100vh - 120px);
+        display: grid;
+        place-items: center;
+      }
+      .auth-card {
+        width: min(480px, 100%);
+        padding: 36px;
+      }
+      .auth-card h1 {
+        font-size: 34px;
+        letter-spacing: -0.04em;
+        margin: 0 0 8px;
+      }
+      .auth-card > p {
+        color: var(--muted);
+        margin: 0 0 25px;
+      }
+      .auth-form {
+        display: grid;
+        gap: 15px;
+      }
+      .auth-form .field input {
+        border-radius: 15px;
+      }
+      .auth-form .primary {
+        width: 100%;
+        margin-top: 5px;
+      }
+      .auth-switch {
+        text-align: center;
+        margin: 20px 0 0 !important;
+        color: var(--muted);
+      }
+      .auth-switch button {
+        font-size: inherit;
+      }
+      .auth-error {
+        color: #ffb8c2;
+        min-height: 23px;
+        margin: 0;
+        font-size: 14px;
+      }
+      .eyebrow {
+        font-size: 12px;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        color: #b98bef;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .footer-note {
+        color: #80758b;
+        font-size: 12px;
+        margin-top: 35px;
+        text-align: center;
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          width: min(100% - 28px, 600px);
+          padding-top: 20px;
+        }
+        .topbar {
+          margin-bottom: 46px;
+        }
+        .form-card {
+          grid-template-columns: 1fr;
+          padding: 19px;
+          border-radius: 23px;
+        }
+        .form-card .primary {
+          width: 100%;
+        }
+        .hero {
+          margin-bottom: 34px;
+        }
+        .hero h1 {
+          font-size: clamp(40px, 12vw, 60px);
+        }
+        .result {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .delivery {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .delivery-side {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .auth-shell {
+          min-height: calc(100vh - 95px);
+        }
+        .auth-card {
+          padding: 27px 22px;
+        }
+        .account span {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-icon"
+            ><svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+            >
+              <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
+              <path d="m4.5 7.7 7.5 4.2 7.5-4.2M12 12v9" /></svg></span
+          >SMARTBOX
+        </div>
+        <div class="account hidden" id="account">
+          <span id="hello"></span><button id="logout">Sair</button>
+        </div>
+      </header>
+      <section id="auth" class="auth-shell">
+        <div class="auth-card card">
+          <div class="eyebrow">Acesso do morador</div>
+          <h1 id="authTitle">Bem-vindo de volta</h1>
+          <p id="authIntro">
+            Entre para gerenciar suas entregas com segurança.
+          </p>
+          <form id="authForm" class="auth-form">
+            <div class="field hidden" id="nameField">
+              <label for="nome">Nome completo</label
+              ><input
+                id="nome"
+                autocomplete="name"
+                maxlength="80"
+                placeholder="Como podemos chamar você?"
+              />
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label
+              ><input
+                id="email"
+                type="email"
+                autocomplete="email"
+                maxlength="160"
+                placeholder="voce@email.com"
+                required
+              />
+            </div>
+            <div class="field hidden" id="aptField">
+              <label for="apartamento">Apartamento / unidade</label
+              ><input
+                id="apartamento"
+                autocomplete="address-line2"
+                maxlength="60"
+                placeholder="Ex.: Bloco B, ap. 42"
+              />
+            </div>
+            <div class="field">
+              <label for="senha">Senha</label
+              ><input
+                id="senha"
+                type="password"
+                autocomplete="current-password"
+                minlength="8"
+                placeholder="Mínimo de 8 caracteres"
+                required
+              />
+            </div>
+            <p class="auth-error" id="authError" role="alert"></p>
+            <button class="primary" id="authSubmit">Entrar</button>
+          </form>
+          <p class="auth-switch">
+            <span id="switchText">Ainda não tem uma conta?</span>
+            <button class="text-button" id="switchMode" type="button">
+              Criar cadastro
+            </button>
+          </p>
+        </div>
+      </section>
+      <main id="dashboard" class="hidden">
+        <section class="hero">
+          <div class="pill">
+            <span class="dot"></span>Sua caixa de entregas inteligente
+          </div>
+          <h1>
+            Receba encomendas com<br /><span class="gradient"
+              >código único</span
+            >
+          </h1>
+          <p>
+            Gere um código, cole nas observações do pedido e o entregador abre a
+            SmartBox.
+          </p>
+        </section>
+        <form class="card form-card" id="form">
+          <div class="field">
+            <label for="etiqueta">Identifique sua encomenda</label
+            ><input
+              id="etiqueta"
+              maxlength="40"
+              placeholder="Etiqueta (ex.: Shopee - capinha)"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="validade">Validade do código</label
+            ><select id="validade">
+              <option value="6">Válido por 6 horas</option>
+              <option value="24">Válido por 1 dia</option>
+              <option value="72">Válido por 3 dias</option>
+              <option value="168" selected>Válido por 7 dias</option>
+            </select>
+          </div>
+          <button class="primary" type="submit">Gerar código</button>
+        </form>
+        <p class="notice" id="erro" role="alert"></p>
+        <section class="card result hidden" id="novo">
+          <div>
+            <p>Cole este código nas observações do pedido:</p>
+            <div class="new-code" id="novoCod"></div>
+          </div>
+          <button class="outline" type="button" id="copiarNovo">
+            Copiar código
+          </button>
+        </section>
+        <h2 class="section-title">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
+            <path d="m4.5 7.7 7.5 4.2 7.5-4.2M12 12v9" /></svg
+          >Minhas entregas
+        </h2>
+        <div class="list" id="lista"></div>
+      </main>
+      <p class="footer-note">Acesso seguro para moradores SmartBox</p>
+    </div>
+    <script>
+      const $ = (s) => document.querySelector(s);
+      let cadastro = false,
+        atualizando = false;
+      const STATUS = {
+        aguardando: "Aguardando",
+        aberta: "Em andamento",
+        entregue: "Entregue",
+        expirado: "Expirado",
+        cancelado: "Cancelado",
+      };
+      const dt = (t) =>
+        new Date(t * 1000).toLocaleString("pt-BR", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      async function api(url, opt = {}) {
+        const r = await fetch(url, {
+          ...opt,
+          headers: {
+            ...(opt.body ? { "Content-Type": "application/json" } : {}),
+            ...opt.headers,
+          },
+        });
+        const j = await r.json().catch(() => ({}));
+        if (!r.ok)
+          throw Object.assign(
+            new Error(j.erro || "Não foi possível concluir."),
+            { status: r.status },
+          );
+        return j;
+      }
+      async function copiar(txt, btn) {
+        try {
+          await navigator.clipboard.writeText(txt);
+          const t = btn.textContent;
+          btn.textContent = "Copiado";
+          setTimeout(() => (btn.textContent = t), 1400);
+        } catch {
+          $("#erro").textContent =
+            "Não foi possível copiar. Selecione o código para copiar.";
+        }
+      }
+      function mostrarAutenticado(u) {
+        $("#auth").classList.add("hidden");
+        $("#dashboard").classList.remove("hidden");
+        $("#account").classList.remove("hidden");
+        $("#hello").textContent = `Olá, ${u.nome} · ${u.apartamento}`;
+        carregar();
+      }
+      function mostrarAuth() {
+        $("#dashboard").classList.add("hidden");
+        $("#account").classList.add("hidden");
+        $("#auth").classList.remove("hidden");
+      }
+      function modoCadastro(v) {
+        cadastro = v;
+        $("#authTitle").textContent = v
+          ? "Crie sua conta"
+          : "Bem-vindo de volta";
+        $("#authIntro").textContent = v
+          ? "Cadastre-se para receber suas encomendas com praticidade."
+          : "Entre para gerenciar suas entregas com segurança.";
+        $("#nameField").classList.toggle("hidden", !v);
+        $("#aptField").classList.toggle("hidden", !v);
+        $("#nome").required = v;
+        $("#apartamento").required = v;
+        $("#senha").autocomplete = v ? "new-password" : "current-password";
+        $("#authSubmit").textContent = v ? "Criar minha conta" : "Entrar";
+        $("#switchText").textContent = v
+          ? "Já tem uma conta?"
+          : "Ainda não tem uma conta?";
+        $("#switchMode").textContent = v ? "Fazer login" : "Criar cadastro";
+        $("#authError").textContent = "";
+      }
+      $("#switchMode").onclick = () => modoCadastro(!cadastro);
+      $("#authForm").onsubmit = async (ev) => {
+        ev.preventDefault();
+        $("#authError").textContent = "";
+        const body = { email: $("#email").value, senha: $("#senha").value };
+        if (cadastro)
+          Object.assign(body, {
+            nome: $("#nome").value,
+            apartamento: $("#apartamento").value,
+          });
+        try {
+          const u = await api(cadastro ? "/api/cadastro" : "/api/login", {
+            method: "POST",
+            body: JSON.stringify(body),
+          });
+          ev.target.reset();
+          mostrarAutenticado(u);
+        } catch (e) {
+          $("#authError").textContent = e.message;
+        }
+      };
+      $("#logout").onclick = async () => {
+        await api("/api/logout", { method: "POST" });
+        mostrarAuth();
+      };
+      function item(e) {
+        const el = document.createElement("article");
+        el.className = "card delivery";
+        const main = document.createElement("div");
+        main.className = "delivery-main";
+        const nome = document.createElement("div");
+        nome.className = "delivery-name";
+        nome.textContent = e.etiqueta;
+        const meta = document.createElement("div");
+        meta.className = "delivery-meta";
+        meta.textContent =
+          e.status === "entregue"
+            ? `Entregue em ${dt(e.entregueEm)}`
+            : e.status === "aberta"
+              ? `Caixa aberta em ${dt(e.abertaEm)}`
+              : `Válido até ${dt(e.expira)}`;
+        main.append(nome, meta);
+        el.append(main);
+        const side = document.createElement("div");
+        side.className = "delivery-side";
+        if (e.status === "aguardando") {
+          const cod = document.createElement("span");
+          cod.className = "code-small";
+          cod.textContent = e.codigo;
+          side.append(cod);
+          const actions = document.createElement("div");
+          actions.className = "row-actions";
+          const cp = document.createElement("button");
+          cp.className = "outline";
+          cp.textContent = "Copiar";
+          cp.onclick = () => copiar(e.codigo, cp);
+          const cancel = document.createElement("button");
+          cancel.className = "outline";
+          cancel.textContent = "Cancelar";
+          cancel.onclick = async () => {
+            if (confirm("Cancelar este código?")) {
+              await api("/api/entregas/" + e.id, { method: "DELETE" });
+              carregar();
+            }
+          };
+          actions.append(cp, cancel);
+          side.append(actions);
+        } else {
+          const badge = document.createElement("span");
+          badge.className = "badge " + e.status;
+          badge.textContent = STATUS[e.status] || e.status;
+          side.append(badge);
+        }
+        el.append(side);
+        return el;
+      }
+      async function carregar() {
+        if (atualizando) return;
+        atualizando = true;
+        try {
+          const dados = await api("/api/entregas");
+          const ul = $("#lista");
+          ul.replaceChildren();
+          if (!dados.length) {
+            const vazio = document.createElement("div");
+            vazio.className = "card empty";
+            vazio.textContent =
+              "Suas entregas aparecerão aqui quando você gerar um código.";
+            ul.append(vazio);
+          } else dados.forEach((e) => ul.append(item(e)));
+        } catch (e) {
+          if (e.status === 401) mostrarAuth();
+        } finally {
+          atualizando = false;
+        }
+      }
+      $("#form").onsubmit = async (ev) => {
+        ev.preventDefault();
+        $("#erro").textContent = "";
+        try {
+          const e = await api("/api/entregas", {
+            method: "POST",
+            body: JSON.stringify({
+              etiqueta: $("#etiqueta").value,
+              validadeHoras: $("#validade").value,
+            }),
+          });
+          $("#novoCod").textContent = e.codigo;
+          $("#novo").classList.remove("hidden");
+          $("#copiarNovo").onclick = (ev2) => copiar(e.codigo, ev2.target);
+          $("#etiqueta").value = "";
+          carregar();
+        } catch (e) {
+          $("#erro").textContent = e.message;
+        }
+      };
+      api("/api/sessao")
+        .then((u) => (u.autenticado ? mostrarAutenticado(u) : mostrarAuth()))
+        .catch(mostrarAuth);
+      setInterval(() => {
+        if (!$("#dashboard").classList.contains("hidden")) carregar();
+      }, 10000);
+    </script>
+  </body>
+</html>
