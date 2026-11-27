@@ -1,0 +1,8 @@
+{
+  "name": "smartbox-web",
+  "version": "1.0.0",
+  "description": "Painel para gerar codigos de entrega da SMARTBOX via Blynk",
+  "main": "server.js",
+  "scripts": { "start": "node --env-file=.env server.js" },
+  "dependencies": { "express": "^4.19.2" }
+}
